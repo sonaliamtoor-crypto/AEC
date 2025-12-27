@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Marks Manager</title>
+
+<style>
+/* ---------- GENERAL ---------- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #eef1f4;
+    font-size: 18px;
+}
+
+/* ---------- HEADER ---------- */
+header {
+    background-color: #2f4f67;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 40px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+/* ---------- CONTAINER ---------- */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+/* ---------- FORM ---------- */
+h2 {
+    margin-bottom: 15px;
+}
+
+.form-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.form-group input {
+    flex: 1;
+    padding: 12px;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    background-color: #28a745;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+/* ---------- TABLE ---------- */
+table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: #2f4f67;
+    color: white;
+}
+
+/* ---------- LARGE SCREENS ---------- */
+@media (min-width: 1200px) {
+    body {
+        font-size: 20px;
+    }
+    header h1 {
+        font-size: 46px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Student Marks Manager</h1>
+    <p>Academic Record System</p>
+</header>
+
+<div class="container">
+
+    <h2>Add Student Details</h2>
+    <div class="form-group">
+        <input type="text" id="roll" placeholder="Roll Number">
+        <input type="text" id="name" placeholder="Student Name">
+        <input type="number" id="marks" placeholder="Marks">
+        <button onclick="addRecord()">Add Record</button>
+    </div>
+
+    <h2>Student Records</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Roll No</th>
+                <th>Student Name</th>
+                <th>Marks</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+function addRecord() {
+    let roll = document.getElementById("roll").value;
+    let name = document.getElementById("name").value;
+    let marks = document.getElementById("marks").value;
+
+    if (roll === "" || name === "" || marks === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let table = document.getElementById("tableBody");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = roll;
+    row.insertCell(1).innerHTML = name;
+    row.insertCell(2).innerHTML = marks;
+
+    document.getElementById("roll").value = "";
+    document.getElementById("name").value = "";
+    document.getElementById("marks").value = "";
+}
+</script>
+
+</body>
+</html>
